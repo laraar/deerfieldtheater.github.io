@@ -30,10 +30,13 @@ window.onscroll = function () {
 };
 
 document.addEventListener("DOMContentLoaded", function () {
-  // Zoom the show logo in its container (home page only)
-  var image = document.getElementById("showlogo");
-  if (image) {
-    image.classList.add("zoom-in");
+  // Slow zoom-in effect for any image tagged with class="zoom-image" (the
+  // image should sit inside a container with overflow: hidden, like
+  // #logo-container). No image uses it right now - add the class to an <img>
+  // (e.g. the Beau Jest poster) to turn it back on.
+  var zoomImages = document.querySelectorAll(".zoom-image");
+  for (var z = 0; z < zoomImages.length; z++) {
+    zoomImages[z].classList.add("zoom-in");
   }
 
   // Photo slideshow (home page only). The slide order is shuffled fresh on
