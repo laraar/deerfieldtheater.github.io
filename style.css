@@ -184,6 +184,9 @@ to avoid the need for small fractions.*/
   flex-direction: column;
 }
 #food-drive-banner {
+  /* Hidden now that White Christmas has closed. Remove this line to show
+     it again (e.g. for a future food drive). */
+  display: none;
   width: 100%;
   position: relative;
   /* #nav-bar itself carries margin-bottom: calc(var(--cw) * 1) sitewide;
@@ -348,6 +351,11 @@ with pieces similarly scaling */
 }
 #announcing-show {
   display: block;
+  /* White: this heading now sits below the Beau Jest section, on the dark
+     purple part of the page. */
+  color: #ffffff;
+  /* Keeps the heading from wrapping with a lone word on the last line. */
+  text-wrap: balance;
 }
 #ticket-sales-header {
   height: calc(var(--cw) * 8);
@@ -464,7 +472,8 @@ with pieces similarly scaling */
     Helvetica,
     sans-serif;
   color: #dcd8d8;
-  display: block;
+  /* Hidden: the White Christmas dates/location no longer apply. */
+  display: none;
   padding-top: 0.8vw;
   margin-top: calc(var(--cw) * 1);
 }
@@ -590,6 +599,9 @@ with pieces similarly scaling */
   margin-top: calc(var(--cw) * 5);
   padding-top: calc(var(--cw) * 2);
   text-align: center;
+  /* Hidden now that White Christmas has closed. Content is left in the
+     HTML - switch back to display: block when tickets go on sale again. */
+  display: none;
 }
 #ticket-info-text {
   font:
@@ -619,12 +631,22 @@ with pieces similarly scaling */
 }
 
 /* Spring 2027 show (Beau Jest) announcement + auditions */
-#beau-jest-info {
+/* Divider between the Beau Jest section (top of page) and the White Christmas
+   thank-you content below it. */
+#thank-you-divider {
   border-top: calc(var(--cw) * 0.25) solid #ffffff;
   width: 95%;
-  padding-top: calc(var(--cw) * 2);
   margin: auto;
   margin-top: calc(var(--cw) * 5);
+  margin-bottom: calc(var(--cw) * 3);
+}
+#beau-jest-info {
+  /* First section on the page, so no divider line above it. The negative
+     top margin cancels #nav-bar's own margin-bottom (same --cw), so the
+     header sits close under the nav. */
+  width: 95%;
+  margin: auto;
+  margin-top: calc(var(--cw) * -1);
   font:
     300 calc(var(--cw) * 3) Arial,
     Helvetica,
@@ -707,6 +729,9 @@ with pieces similarly scaling */
   padding-top: calc(var(--cw) * 2);
   margin: auto;
   margin-top: calc(var(--cw) * 5);
+  /* Hidden for now (after White Christmas closed). Remove this line to
+     show it again. */
+  display: none;
 }
 
 #audition-info {
@@ -749,7 +774,9 @@ with pieces similarly scaling */
   margin: auto;
   margin-top: calc(var(--cw) * 5);
   /* display: flex; */
-  display: block;
+  /* Hidden for now (after White Christmas closed). Content is left in the
+     HTML - switch back to display: block to show it again. */
+  display: none;
   flex-direction: column;
   font:
     300 calc(var(--cw) * 3) Arial,
@@ -816,6 +843,13 @@ with pieces similarly scaling */
 #event-title {
   text-decoration: none;
   font-style: italic;
+}
+/* Beau Jest header sits at the very top of the page on the light
+   background, so it's purple with no red underline. */
+#beau-jest-title {
+  color: #421669;
+  text-decoration: none;
+  padding-top: 0;
 }
 
 .event-text {
@@ -1223,7 +1257,11 @@ with pieces similarly scaling */
 #show-blocks {
   display: flex;
   flex-direction: row;
-  justify-content: space-between;
+  /* Centered with a fixed gap (rather than space-between) so a short last
+     row, e.g. a single leftover show, sits in the middle. A full row of 3
+     still spans the full width, same as before. */
+  justify-content: center;
+  column-gap: 2.7%;
   flex-wrap: wrap;
 }
 .logo-block {
